@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Sensores</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        .card {
+            display: inline-block;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Monitoramento em Tempo Real</h1>
+
+<div class="card"> Temperatura: <span id="temp">--</span></div>
+<div class="card"> Umidade: <span id="umi">--</span></div>
+<div class="card"> Pressão: <span id="press">--</span></div>
+<div class="card"> Umidade Solo: <span id="solo">--</span></div>
+<div class="card"> CO2: <span id="co2">--</span></div>
+
+<script>
+async function atualizar() {
+    const res = await fetch("http://localhost:5000/dados");
+    const data = await res.json();
+
+    document.getElementById("temp").innerText = data.temperatura;
+    document.getElementById("umi").innerText = data.umidade;
+    document.getElementById("press").innerText = data.pressao;
+    document.getElementById("solo").innerText = data.umidade_solo;
+    document.getElementById("co2").innerText = data.co2;
+}
+
+setInterval(atualizar, 2000);
+</script>
+
+</body>
+</html>
